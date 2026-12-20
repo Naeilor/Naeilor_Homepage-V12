@@ -2,7 +2,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   modules: ['@nuxt/content', '@nuxt/image', '@nuxtjs/sitemap', '@nuxtjs/robots', 'nuxt-schema-org'],
   site: { url: process.env.NUXT_PUBLIC_SITE_URL ?? 'https://mkroke.github.io', name: 'NAEILOR', defaultLocale: 'de' },
-  css: ['~/assets/css/tokens.css', '~/assets/css/base.css', '~/assets/css/motion.css'],
+  css: ['~/assets/css/tokens.css', '~/assets/css/base.css', '~/assets/css/motion.css', '~/assets/css/hero.css'],
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL ?? '/',
     head: {

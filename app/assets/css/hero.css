@@ -1,0 +1,31 @@
+/* Hero: Grundzustand = heller, normaler Block (ohne JS, reduzierte Bewegung, niedrige Fenster). */
+.hero { position: relative; }
+.hero__stage { position: relative; min-height: min(100svh, 860px); overflow: hidden; display: flex; }
+.hero__water { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero__layer { position: relative; display: flex; flex-direction: column; width: 100%; }
+.hero__grid { flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(16px, 3vw, 48px); padding-top: calc(var(--header-h) + 8px); padding-bottom: 56px; }
+.hero__title { margin: 0 0 .35em; font-style: italic; font-stretch: 125%; font-weight: 850; text-transform: uppercase; letter-spacing: -.02em; line-height: .92; font-size: clamp(2.75rem, 7.4vw, 8.5rem); max-width: 7.2em; }
+.hero__text { max-width: 34ch; font-size: 1.2rem; margin-bottom: 1.6em; }
+.hero__shot { justify-self: center; width: min(100%, 560px); aspect-ratio: 1; object-fit: cover; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(20, 38, 60, .55); }
+.hero__shot--hidden { visibility: hidden; }
+.hero__inv { display: none; }
+.site-header--ghost { position: absolute; inset: 0 0 auto 0; border-bottom-color: transparent; }
+.site-header--ghost .site-nav__list { display: flex; gap: 28px; font-weight: 600; }
+.site-header--ghost .site-nav { padding: 0; }
+.site-header--ghost .site-header__logo img { filter: invert(1); }
+.site-header--ghost .menu-toggle { border-color: currentColor; }
+
+@media (max-width: 820px) {
+  .hero__grid { grid-template-columns: 1fr; align-content: center; }
+  .hero__shot { width: min(70vw, 420px); justify-self: start; }
+  .site-header--ghost .site-nav { display: none; }
+}
+
+/* Aktiver Zustand: Bühne bleibt stehen, Welle steigt, helle Kopie wird an der Wasserlinie sichtbar. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 521px) {
+  html.js .hero { height: 290vh; }
+  html.js .hero__stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
+  html.js .hero__inv { display: flex; position: sticky; top: 0; height: 100svh; margin-top: -100svh; z-index: 20; pointer-events: none; color: #fff; overflow: hidden; }
+  html.js .hero__inv .btn { background: #fff; color: var(--navy); }
+  html.js .hero__inv .site-header--ghost { background: transparent; }
+}
