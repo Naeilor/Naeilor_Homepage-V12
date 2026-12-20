@@ -28,13 +28,13 @@ h3 { margin: 0 0 .4em; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .btn--ghost { --btn-fill: var(--navy); --btn-fg-hover: var(--white); background: transparent; color: inherit; border-color: currentColor; }
 .btn--soon { background: transparent; color: inherit; border-color: currentColor; cursor: default; }
 /* Füll-Effekt: eine Welle füllt den Button von unten, solange man darüber ist oder ihn fokussiert */
-.btn::before { content: ''; position: absolute; inset: -30px -60px 0 -60px; z-index: -1; background: var(--btn-fill); transform: translate(-60px, 100%); transition: transform .7s cubic-bezier(.22, .61, .36, 1); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='24' viewBox='0 0 260 24'%3E%3Cpath d='M0 12 Q65 0 130 12 T260 12 V24 H0Z'/%3E%3C/svg%3E") 0 0 / 260px 24px repeat-x, linear-gradient(#000, #000) 0 23px / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='24' viewBox='0 0 260 24'%3E%3Cpath d='M0 12 Q65 0 130 12 T260 12 V24 H0Z'/%3E%3C/svg%3E") 0 0 / 260px 24px repeat-x, linear-gradient(#000, #000) 0 23px / 100% 100% no-repeat; }
-a.btn:hover::before, a.btn:focus-visible::before, button.btn:not(:disabled):hover::before, button.btn:not(:disabled):focus-visible::before { transform: translate(0, 0); animation: btn-wave 1.5s linear infinite; }
+.btn::before, .filter__btn::before { content: ''; position: absolute; inset: -30px -60px 0 -60px; z-index: -1; background: var(--btn-fill); transform: translate(-60px, 100%); transition: transform .7s cubic-bezier(.22, .61, .36, 1); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='24' viewBox='0 0 260 24'%3E%3Cpath d='M0 12 Q65 0 130 12 T260 12 V24 H0Z'/%3E%3C/svg%3E") 0 0 / 260px 24px repeat-x, linear-gradient(#000, #000) 0 23px / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='24' viewBox='0 0 260 24'%3E%3Cpath d='M0 12 Q65 0 130 12 T260 12 V24 H0Z'/%3E%3C/svg%3E") 0 0 / 260px 24px repeat-x, linear-gradient(#000, #000) 0 23px / 100% 100% no-repeat; }
+a.btn:hover::before, a.btn:focus-visible::before, .filter__btn:not([aria-pressed='true']):hover::before, .filter__btn:not([aria-pressed='true']):focus-visible::before, button.btn:not(:disabled):hover::before, button.btn:not(:disabled):focus-visible::before { transform: translate(0, 0); animation: btn-wave 1.5s linear infinite; }
 a.btn:hover, a.btn:focus-visible, button.btn:not(:disabled):hover, button.btn:not(:disabled):focus-visible { color: var(--btn-fg-hover); border-color: var(--btn-fill); }
 @keyframes btn-wave { from { mask-position: 0 0, 0 23px; -webkit-mask-position: 0 0, 0 23px; } to { mask-position: 260px 0, 0 23px; -webkit-mask-position: 260px 0, 0 23px; } }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .btn::before { transition: none; }
-  a.btn:hover::before, a.btn:focus-visible::before, button.btn:not(:disabled):hover::before, button.btn:not(:disabled):focus-visible::before { animation: none; }
+  .btn, .btn::before, .filter__btn, .filter__btn::before { transition: none; }
+  .filter__btn:hover::before, .filter__btn:focus-visible::before, a.btn:hover::before, a.btn:focus-visible::before, button.btn:not(:disabled):hover::before, button.btn:not(:disabled):focus-visible::before { animation: none; }
 }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -133,3 +133,6 @@ h1, h2 { text-wrap: balance; }
 html:not(.js) form.contact { display: none; }
 .contact__nojs { display: none; }
 html:not(.js) .contact__nojs { display: block; }
+
+.filter__btn { --btn-fill: var(--navy); position: relative; isolation: isolate; overflow: hidden; transition: color .35s ease; }
+.filter__btn:not([aria-pressed='true']):hover, .filter__btn:not([aria-pressed='true']):focus-visible { color: var(--white); }

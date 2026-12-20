@@ -73,3 +73,14 @@ test('Buttons füllen sich beim Hover ohne unlesbaren Text', async ({ page }) =>
   const t = c.transform.replace('matrix(', '').replace(')', '').split(',').map(Number)
   expect([t[4], t[5]]).toEqual([0, 0])
 })
+
+test('Filter-Buttons füllen sich beim Hover mit lesbarer Schrift', async ({ page }) => {
+  await page.goto('kollektion.html')
+  const b = page.locator('.filter__btn[aria-pressed="false"]').first()
+  await b.hover()
+  await page.waitForTimeout(900)
+  const c = await b.evaluate((el) => ({ color: getComputedStyle(el).color, fill: getComputedStyle(el, '::before').backgroundColor, t: getComputedStyle(el, '::before').transform }))
+  expect(c.color).toBe('rgb(255, 255, 255)')
+  expect(c.fill).not.toBe(c.color)
+  expect(c.t).toBe('matrix(1, 0, 0, 1, 0, 0)')
+})
