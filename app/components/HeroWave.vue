@@ -9,7 +9,7 @@ const { area, line, clip, progress, isStatic } = useHeroWave(section, stage)
   <section ref="section" :class="['hero', { 'hero--static': isStatic }]" :data-progress="progress.toFixed(2)">
     <div ref="stage" class="hero__stage">
       <svg class="hero__water" aria-hidden="true" focusable="false">
-        <path :d="area" fill="#14263c" />
+        <path :d="area" fill="#24483e" />
         <path :d="line" fill="none" stroke="#c4a97f" stroke-width="3" />
       </svg>
       <HeroLayer :title="title" :text="text" :cta="cta" />

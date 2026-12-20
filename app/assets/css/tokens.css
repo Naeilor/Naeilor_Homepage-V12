@@ -1,11 +1,11 @@
 :root {
-  --bg: #eef2f3;
-  --navy: #14263c;
+  --bg: #eef3f0;
+  --navy: #24483e;
   --sand: #c4a97f;
   --sand-soft: #d8c3a0;
   --white: #fff;
-  --text: #14263c;
-  --muted: #3f5068;
+  --text: #24483e;
+  --muted: #41504a;
   --header-h: 84px;
   --gutter: clamp(20px, 5vw, 72px);
   --maxw: 1240px;

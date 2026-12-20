@@ -6,7 +6,7 @@
 .hero__grid { flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(16px, 3vw, 48px); padding-top: calc(var(--header-h) + 8px); padding-bottom: 56px; }
 .hero__title { margin: 0 0 .35em; font-style: italic; font-stretch: 125%; font-weight: 850; text-transform: uppercase; letter-spacing: -.02em; line-height: .92; font-size: clamp(2.75rem, 7.4vw, 8.5rem); max-width: 7.2em; }
 .hero__text { max-width: 34ch; font-size: 1.2rem; margin-bottom: 1.6em; }
-.hero__shot { justify-self: center; width: min(100%, 560px); aspect-ratio: 1; object-fit: cover; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(20, 38, 60, .55); }
+.hero__shot { justify-self: center; width: min(100%, 560px); aspect-ratio: 1; object-fit: cover; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(36, 72, 62, .55); }
 .hero__shot--hidden { visibility: hidden; }
 .hero__inv { display: none; }
 .site-header--ghost { position: absolute; inset: 0 0 auto 0; border-bottom-color: transparent; }
