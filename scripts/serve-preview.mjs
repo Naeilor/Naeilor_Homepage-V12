@@ -2,10 +2,12 @@ import { createServer } from 'node:http'
 import { cpSync, rmSync, existsSync, statSync, readFileSync } from 'node:fs'
 import { join, extname, normalize } from 'node:path'
 
-const BASE = '/Naeilor_Homepage-V12'
-const root = join(process.cwd(), '.preview')
+const BASE = process.env.PREVIEW_BASE ?? '/Naeilor_Homepage-V12'
+const PORT = Number(process.env.PREVIEW_PORT ?? 4179)
+const SRC = process.env.PREVIEW_SRC ?? '.output/public'
+const root = join(process.cwd(), process.env.PREVIEW_ROOT ?? '.preview')
 rmSync(root, { recursive: true, force: true })
-cpSync(join(process.cwd(), '.output/public'), join(root, BASE), { recursive: true })
+cpSync(join(process.cwd(), SRC), join(root, BASE), { recursive: true })
 
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' }
 const isFile = (p) => existsSync(p) && statSync(p).isFile()
@@ -23,4 +25,4 @@ createServer((req, res) => {
   }
   res.writeHead(status, { 'content-type': types[extname(file)] ?? 'application/octet-stream' })
   res.end(readFileSync(file))
-}).listen(4179, () => console.log('Vorschau: http://localhost:4179' + BASE + '/index.html'))
+}).listen(PORT, () => console.log(`Vorschau: http://localhost:${PORT}${BASE}/index.html`))

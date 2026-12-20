@@ -21,7 +21,7 @@ const count = computed(() => (products.value ?? []).filter((p) => category.value
       <ProductFilter v-model="category" :options="options" :count="count" />
       <div class="product-grid">
         <ProductCard
-          v-for="p in products"
+          v-for="(p, i) in products"
           v-show="category === 'all' || p.category === category"
           :key="p.path"
           :title="p.title"
@@ -29,6 +29,8 @@ const count = computed(() => (products.value ?? []).filter((p) => category.value
           :summary="p.summary"
           :category="p.category"
           :image="p.images[0]!"
+          :eager="i < 4"
+          :heading-level="2"
         />
       </div>
     </section>

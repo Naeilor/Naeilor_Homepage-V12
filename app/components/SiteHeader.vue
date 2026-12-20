@@ -43,7 +43,7 @@ function onKeydown(e: KeyboardEvent) {
         <NuxtImg src="/images/brand/naeilor-logo_transparent.png" width="130" height="46" alt="NAEILOR, zur Startseite" />
       </NuxtLink>
       <button ref="toggle" type="button" class="menu-toggle" :aria-expanded="open" aria-controls="hauptnavigation" @click="toggleMenu">
-        {{ open ? 'Schließen' : 'Menü' }}
+        Menü
       </button>
       <nav id="hauptnavigation" ref="nav" :class="['site-nav', { 'is-open': open }]" aria-label="Hauptnavigation">
         <ul>

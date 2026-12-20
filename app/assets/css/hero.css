@@ -29,3 +29,4 @@
   html.js .hero__inv .btn { background: #fff; color: var(--navy); }
   html.js .hero__inv .site-header--ghost { background: transparent; }
 }
+.hero__title { hyphens: auto; overflow-wrap: break-word; }
