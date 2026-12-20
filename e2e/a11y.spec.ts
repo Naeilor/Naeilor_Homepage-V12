@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from './fixtures'
+import type { Page } from '@playwright/test'
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 const paths = ['index.html', 'marke.html', 'kollektion.html', 'kollektion/poncho-ocean.html', 'fragen.html', 'impressum.html', 'datenschutz.html', 'verkaufsbedingungen.html', 'nutzungsbedingungen.html', 'nicht-da']

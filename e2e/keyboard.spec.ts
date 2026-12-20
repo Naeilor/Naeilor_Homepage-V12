@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('erster Tab auf der Startseite landet im Sprunglink', async ({ page }) => {
   await page.goto('index.html')

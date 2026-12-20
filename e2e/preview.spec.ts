@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test.describe('Shop-Hinweis', () => {
   test('Startseite zeigt "Shop öffnet bald" ohne Shop-Link', async ({ page }) => {

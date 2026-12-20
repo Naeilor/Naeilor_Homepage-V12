@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('Kollektion zeigt zehn Produkte', async ({ page }) => {
   await page.goto('kollektion')
