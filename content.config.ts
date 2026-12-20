@@ -40,6 +40,22 @@ export default defineContentConfig({
         lookbook: z.array(z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() })),
       }),
     }),
+    seiten: defineCollection({
+      type: 'page',
+      source: { include: 'seiten/*.md', prefix: '/' },
+      schema: z.object({ description: z.string() }),
+    }),
+    fragen: defineCollection({
+      type: 'data',
+      source: 'fragen.yml',
+      schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        intro: z.string(),
+        items: z.array(z.object({ q: z.string(), a: z.string().optional() })),
+        contact: z.object({ title: z.string(), text: z.string() }),
+      }),
+    }),
     start: defineCollection({
       type: 'data',
       source: 'start.yml',

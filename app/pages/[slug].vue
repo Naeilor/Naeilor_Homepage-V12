@@ -1,4 +1,14 @@
 <script setup lang="ts">
 const route = useRoute()
+const slug = String(route.params.slug).replace(/\.html$/, '')
+const { data: page } = await useAsyncData(`seite-${slug}`, () => queryCollection('seiten').path(`/${slug}`).first())
+if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Seite nicht gefunden', fatal: true })
 </script>
-<template><section class="section container"><h1>{{ route.params.slug }}</h1></section></template>
+
+<template>
+  <article v-if="page" class="section container narrow prose">
+    <NuxtLink class="back" to="/">Zurück zur Startseite</NuxtLink>
+    <h1>{{ page.title }}</h1>
+    <ContentRenderer :value="page" />
+  </article>
+</template>
