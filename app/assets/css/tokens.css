@@ -1,0 +1,13 @@
+:root {
+  --bg: #eef2f3;
+  --navy: #14263c;
+  --sand: #c4a97f;
+  --sand-soft: #d8c3a0;
+  --white: #fff;
+  --text: #14263c;
+  --muted: #3f5068;
+  --header-h: 84px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --maxw: 1240px;
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+}

@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     baseURL: process.env.NUXT_APP_BASE_URL ?? '/',
     head: {
       htmlAttrs: { lang: 'de' },
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: (process.env.NUXT_APP_BASE_URL ?? '/') + 'favicon.svg' }],
       script: [{ innerHTML: "document.documentElement.classList.add('js')", tagPosition: 'head' }],
     },
   },

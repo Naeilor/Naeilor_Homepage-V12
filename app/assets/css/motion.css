@@ -1,0 +1,5 @@
+/* Alles Bewegte lebt hier und nur unter "no-preference" und mit JavaScript (html.js). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(22px); }
+  html.js [data-reveal] { transition: opacity .6s ease, transform .6s ease; }
+}

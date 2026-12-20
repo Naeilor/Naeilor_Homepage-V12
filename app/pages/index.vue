@@ -1,1 +1,1 @@
-<template><main id="main"><h1>NAEILOR</h1></main></template>
+<template><section class="section container"><h1>NAEILOR</h1></section></template>

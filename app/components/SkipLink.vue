@@ -1,0 +1,1 @@
+<template><a class="skip-link" href="#main">Zum Inhalt springen</a></template>
