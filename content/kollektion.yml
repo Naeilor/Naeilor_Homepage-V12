@@ -1,0 +1,16 @@
+title: Kollektion
+intro: Surf-Ponchos, Hoodies und T-Shirts mit eigener Linie. Das sind die ersten Styles von NAEILOR.
+lookbookTitle: Im Überblick
+lookbook:
+  - src: /images/lookbook/poncho-grid-a.jpg
+    alt: Poncho-Farbvarianten in Navy, Olive, Schwarz und Sand
+    width: 1254
+    height: 1254
+  - src: /images/lookbook/poncho-grid-b.jpg
+    alt: Poncho-Editionen mit Wellen- und Linienmotiven
+    width: 1254
+    height: 1254
+  - src: /images/lookbook/tee-trio-pack.jpg
+    alt: Drei T-Shirts in Schwarz, Creme und Dunkelgrün
+    width: 1152
+    height: 864

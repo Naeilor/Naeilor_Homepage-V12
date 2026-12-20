@@ -24,7 +24,7 @@ export default defineNuxtConfig({
     prerender: {
       autoSubfolderIndex: false,
       crawlLinks: true,
-      routes: ['/', '/404.html'],
+      routes: ['/', '/shop', '/404.html'],
     },
   },
 })
