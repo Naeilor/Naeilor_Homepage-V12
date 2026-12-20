@@ -24,7 +24,7 @@ function onClose() {
     </button>
     <dialog ref="dialog" class="lightbox" aria-label="Bildansicht" @close="onClose" @click="(e) => e.target === dialog && close()">
       <button type="button" class="lightbox__close btn btn--light" @click="close">Schließen</button>
-      <NuxtImg v-if="images[current]" :src="images[current].src" :width="images[current].width" :height="images[current].height" :alt="images[current].alt" loading="lazy" />
+      <NuxtImg v-if="images[current]" :src="images[current].src" :width="images[current].width" :height="images[current].height" :alt="images[current].alt" :style="{ '--ar': images[current].width / images[current].height }" loading="lazy" />
     </dialog>
   </div>
 </template>

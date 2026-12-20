@@ -96,9 +96,9 @@ html:not(.js) .filter { display: none; }
 .gallery { display: grid; gap: 16px; }
 .gallery__thumb { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 4px; overflow: hidden; }
 .gallery__thumb img { width: 100%; height: auto; }
-.lightbox { max-width: min(92vw, 900px); max-height: 92vh; padding: 0; border: 0; border-radius: 4px; background: var(--navy); }
+.lightbox { max-width: 96vw; max-height: 96vh; overflow: hidden; padding: 0; border: 0; border-radius: 4px; background: var(--navy); }
 .lightbox::backdrop { background: rgba(36, 72, 62, .88); }
-.lightbox img { max-height: 90vh; width: auto; margin: 0 auto; }
+.lightbox img { display: block; height: auto; width: min(96vw, 1600px, calc(92vh * var(--ar, 1))); max-width: 100%; margin: 0 auto; }
 .lightbox__close { position: absolute; top: 12px; right: 12px; padding: 8px 16px; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 28px 0; }
 .facts dt { font-weight: 700; }

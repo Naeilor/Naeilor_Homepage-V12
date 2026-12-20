@@ -97,3 +97,17 @@ test('solider Header liegt über der hellen Hero-Kopie, solange diese noch wegsc
   }))
   expect(z.header).toBeGreaterThan(z.inv)
 })
+
+for (const [w, h] of [[1280, 800], [390, 844], [844, 390]] as const) {
+  test(`Bildansicht füllt das Fenster, ohne es zu sprengen (${w}×${h})`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h })
+    await page.goto('kollektion/poncho-ocean.html')
+    await page.getByRole('button', { name: /Bild vergrößern/ }).first().click()
+    const box = await page.locator('dialog img').boundingBox()
+    expect(box!.width).toBeLessThanOrEqual(w)
+    expect(box!.height).toBeLessThanOrEqual(h)
+    expect(box!.width > w * 0.6 || box!.height > h * 0.6).toBe(true)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('dialog')).toBeHidden()
+  })
+}
