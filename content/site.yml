@@ -1,0 +1,7 @@
+# Zentrale Einstellungen.
+# shopUrl: Adresse des Shops (https://…). Leer lassen, solange es keinen Shop gibt: dann steht überall "Shop öffnet bald".
+# contactEndpoint: Adresse eines Formulardienstes (https://…). Leer lassen: das Formular öffnet dann das Mailprogramm.
+brandName: NAEILOR
+shopUrl: ""
+contactEmail: kontakt@naeilor.de
+contactEndpoint: ""

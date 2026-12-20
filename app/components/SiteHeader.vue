@@ -49,7 +49,7 @@ function onKeydown(e: KeyboardEvent) {
         <ul>
           <li v-for="l in links" :key="l.to"><NuxtLink :to="l.to">{{ l.label }}</NuxtLink></li>
         </ul>
-        <slot name="actions" />
+        <ShopButton />
       </nav>
     </div>
   </header>

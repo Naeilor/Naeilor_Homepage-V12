@@ -11,7 +11,7 @@ defineProps<{ inverted?: boolean; title: string; text: string; cta: string }>()
         <span class="menu-toggle">Menü</span>
         <span class="site-nav">
           <span class="site-nav__list"><span>Marke</span><span>Kollektion</span><span>Fragen</span></span>
-          <slot name="ghost-actions" />
+          <ShopButton ghost />
         </span>
       </div>
     </div>

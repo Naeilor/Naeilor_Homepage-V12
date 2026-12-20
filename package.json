@@ -11,7 +11,9 @@
     "generate:preview": "NUXT_APP_BASE_URL=/Naeilor_Homepage-V12/ NUXT_PUBLIC_INDEXABLE=false nuxt generate",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "preview:static": "node scripts/serve-preview.mjs"
+    "preview:static": "node scripts/serve-preview.mjs",
+    "pregenerate": "node scripts/check-content.mjs",
+    "pregenerate:preview": "node scripts/check-content.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "5.3.1",

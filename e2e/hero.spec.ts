@@ -44,7 +44,7 @@ test.describe('Hero', () => {
     const page = await ctx.newPage()
     await page.goto('index.html')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Zur Kollektion' })).toBeVisible()
+    await expect(page.locator('.hero').getByRole('link', { name: 'Zur Kollektion' })).toBeVisible()
     await ctx.close()
   })
 
@@ -53,7 +53,7 @@ test.describe('Hero', () => {
     await page.goto('index.html')
     for (const p of [0, 0.5, 1]) {
       await scrollToProgress(page, p)
-      await page.getByRole('link', { name: 'Zur Kollektion' }).focus()
+      await page.locator('.hero').getByRole('link', { name: 'Zur Kollektion' }).focus()
       const style = await page.evaluate(() => {
         const s = getComputedStyle(document.activeElement as Element)
         return { outline: s.outlineStyle, shadow: s.boxShadow }

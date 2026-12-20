@@ -1,6 +1,5 @@
 <script setup lang="ts">
 defineProps<{ title: string; text: string; cta: string }>()
-defineSlots<{ 'ghost-actions'?: () => unknown }>()
 const section = ref<HTMLElement | null>(null)
 const stage = ref<HTMLElement | null>(null)
 const { area, line, clip, progress } = useHeroWave(section, stage)
@@ -16,9 +15,7 @@ const { area, line, clip, progress } = useHeroWave(section, stage)
       <HeroLayer :title="title" :text="text" :cta="cta" />
     </div>
     <div class="hero__inv" aria-hidden="true" inert :style="{ clipPath: clip }">
-      <HeroLayer inverted :title="title" :text="text" :cta="cta">
-        <template #ghost-actions><slot name="ghost-actions" /></template>
-      </HeroLayer>
+      <HeroLayer inverted :title="title" :text="text" :cta="cta" />
     </div>
   </section>
 </template>
