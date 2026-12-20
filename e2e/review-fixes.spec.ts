@@ -70,6 +70,6 @@ test('Buttons füllen sich beim Hover ohne unlesbaren Text', async ({ page }) =>
     return { color: s.color, fill: f.backgroundColor, transform: f.transform }
   })
   expect(c.color).not.toBe(c.fill)
-  const ty = Number(c.transform.replace('matrix(', '').replace(')', '').split(',')[5])
-  expect(ty).toBe(0)
+  const t = c.transform.replace('matrix(', '').replace(')', '').split(',').map(Number)
+  expect([t[4], t[5]]).toEqual([0, 0])
 })
