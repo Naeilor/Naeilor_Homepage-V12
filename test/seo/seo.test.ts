@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 const INDEXABLE = '.output-seo/public'
 const PREVIEW = '.output/public'
-const SITE = 'https://mkroke.github.io'
+const SITE = 'https://naeilor.github.io'
 
 const read = (dir: string, file: string) => readFileSync(join(dir, file), 'utf8')
 const fileFor = (path: string) => (path === '/' ? 'index.html' : `${path.slice(1)}.html`)
@@ -89,5 +89,14 @@ describe('Vorschau-Build (GitHub Pages, noindex)', () => {
   it('shop.html und 404 sind nie indexierbar', () => {
     expect(read(INDEXABLE, 'shop.html')).toMatch(/noindex/)
     expect(read(INDEXABLE, '404.html')).toMatch(/noindex/)
+  })
+})
+
+describe('Vorschau-Build (nicht indexierbar)', () => {
+  it('veröffentlicht keine Sitemap', () => {
+    expect(existsSync(join(PREVIEW, 'sitemap.xml'))).toBe(false)
+  })
+  it('zeigt in Canonical-Links auf die aktuelle Pages-Adresse', () => {
+    expect(canonical(read(PREVIEW, 'index.html'))).toBe(`${SITE}/Naeilor_Homepage-V12/`)
   })
 })

@@ -1,7 +1,7 @@
 # NAEILOR Website
 
 Markenseite von NAEILOR, gebaut mit Nuxt und Nuxt Content, statisch erzeugt und auf GitHub Pages veröffentlicht.
-Vorschau: <https://mkroke.github.io/Naeilor_Homepage-V12/index.html>
+Vorschau: <https://naeilor.github.io/Naeilor_Homepage-V12/index.html>
 
 ## Starten
 
@@ -48,9 +48,9 @@ Bau mit `NUXT_APP_BASE_URL=/`, `NUXT_PUBLIC_SITE_URL=https://deine-domain.de` un
 Die Vorschau zeigte bisher direkt die Dateien aus `main`. Die neue Seite wird gebaut und per GitHub Actions veröffentlicht (`.github/workflows/pages.yml`). Damit die Vorschau dazwischen nicht ausfällt, gilt diese Reihenfolge:
 
 1. Entwicklung auf dem Branch `feat/nuxt-rework` (erledigt, lokal unter dem Unterpfad geprüft).
-2. **`mkroke`** (Repo-Inhaber) stellt unter *Settings → Pages → Build and deployment → Source* auf **GitHub Actions**. Die alte Seite bleibt bis zur nächsten Veröffentlichung online.
+2. **ein Admin des Repos** stellt unter *Settings → Pages → Build and deployment → Source* auf **GitHub Actions**. Die alte Seite bleibt bis zur nächsten Veröffentlichung online.
 3. Direkt danach wird der Branch nach `main` übernommen. Der Workflow baut und veröffentlicht.
-4. Vorschau prüfen: `https://mkroke.github.io/Naeilor_Homepage-V12/index.html`, `…/impressum.html`, `…/kollektion`.
+4. Vorschau prüfen: `https://naeilor.github.io/Naeilor_Homepage-V12/index.html`, `…/impressum.html`, `…/kollektion`.
 
 Alte Adressen (`index.html`, `impressum.html`, `datenschutz.html`, `verkaufsbedingungen.html`, `nutzungsbedingungen.html`) bleiben erreichbar, `shop.html` leitet auf die Kollektion.
 
