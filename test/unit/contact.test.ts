@@ -85,3 +85,17 @@ describe('submitContact', () => {
     expect(await submitContact('https://formular.test/submit', input, fakeFetch)).toBe('error')
   })
 })
+
+describe('buildMailto mit Emoji an der Kürzungsgrenze', () => {
+  it('wirft nicht und liefert eine gültige Adresse', () => {
+    const message = 'a'.repeat(1499) + '😀 Ende'
+    const r = buildMailto('kontakt@naeilor.de', { email: 'a@b.de', message })
+    expect(r.truncated).toBe(true)
+    expect(() => decodeURIComponent(r.href.split('body=')[1]!)).not.toThrow()
+  })
+  it('kürzt auch bei Emoji-lastigem Text ohne Fehler', () => {
+    const r = buildMailto('kontakt@naeilor.de', { email: 'a@b.de', message: '😀'.repeat(900) })
+    expect(r.href.length).toBeLessThanOrEqual(1900)
+    expect(() => decodeURIComponent(r.href.split('body=')[1]!)).not.toThrow()
+  })
+})

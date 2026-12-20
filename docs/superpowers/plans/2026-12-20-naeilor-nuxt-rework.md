@@ -18,7 +18,7 @@
 - Eine `h1` je Seite. Keine Anfragen an Drittanbieter (Schriften, Bilder, Skripte lokal).
 - Kein Shop, kein Tracking, kein Cookie-Dialog, keine Ankündigungsleiste. Keine Preise, keine Verfügbarkeit, keine Versand-/Rückgabeversprechen irgendwo (auch nicht im strukturierten Daten).
 - Unbekannte Angaben erscheinen sichtbar als „Angabe folgt“; Rechtstexte werden nur aus dem Prototyp übernommen, nicht neu verfasst. `kontakt@naeilor.de` bleibt unverändert.
-- Hero-Werte (Spec Abschnitt 3): Scrollabschnitt `290vh`, Welle fertig bei `0.9` der Strecke, Dämpfung `0.07` je Bild, Smoothstep, Grundlinie `0.95·H → −0.13·H`, Amplitude `0.02·H` (zweiter Sinus 40 %), Phase `2.2·Fortschritt`, Wellenlängen-Teiler `190` und `83` bezogen auf 1200 Einheiten Breite, Stützpunkte alle `20` px, Sandlinie `3` px und `22` px über der Wasserlinie.
+- Hero-Werte (Spec Abschnitt 3): Scrollabschnitt `290vh`, Welle fertig bei `0.9` der Strecke, Dämpfung `0.07` je Bild, Smoothstep, Grundlinie `0.95·H → −0.13·H`, Amplitude `0.032·H` (zweiter Sinus 40 %), Phase `4.4·Fortschritt`, Wellenlängen-Teiler `190` und `83` bezogen auf 1200 Einheiten Breite, Stützpunkte alle `20` px, Sandlinie `3` px und `22` px über der Wasserlinie.
 - Farben: Hintergrund `#EEF2F3`, Navy `#14263C`, Sand `#C4A97F` und `#D8C3A0`, Weiß. Sand nie als Textfarbe auf Hell.
 - Einblendung: einmalig, `22px`, `0.6s`. Alles Bewegte entfällt bei `prefers-reduced-motion: reduce`, ohne JavaScript und bei Bildschirmhöhe unter `521px` (Hero dann nicht festgehalten).
 - Sprache der Oberfläche und Meldungen: Deutsch, `<html lang="de">`.

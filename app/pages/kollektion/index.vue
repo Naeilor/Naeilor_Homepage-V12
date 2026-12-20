@@ -31,6 +31,7 @@ const count = computed(() => (products.value ?? []).filter((p) => category.value
           :image="p.images[0]!"
           :eager="i < 4"
           :heading-level="2"
+          :delay="(i % 4) * 0.08"
         />
       </div>
     </section>
@@ -38,7 +39,7 @@ const count = computed(() => (products.value ?? []).filter((p) => category.value
       <div class="container">
         <h2 v-reveal>{{ page.lookbookTitle }}</h2>
         <div class="lookbook">
-          <NuxtImg v-for="img in page.lookbook" :key="img.src" :src="img.src" :width="img.width" :height="img.height" sizes="(max-width: 820px) 90vw, 380px" :alt="img.alt" loading="lazy" />
+          <NuxtImg v-for="(img, i) in page.lookbook" :key="img.src" v-reveal="i * 0.1" :src="img.src" :width="img.width" :height="img.height" sizes="(max-width: 820px) 90vw, 380px" :alt="img.alt" loading="lazy" />
         </div>
       </div>
     </section>

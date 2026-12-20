@@ -19,12 +19,12 @@ function onClose() {
 
 <template>
   <div class="gallery">
-    <button v-for="(img, i) in images" :key="img.src" type="button" class="gallery__thumb" :aria-label="`Bild vergrößern: ${img.alt}`" aria-haspopup="dialog" @click="open(i, $event)">
+    <button v-for="(img, i) in images" :key="img.src" v-reveal="i * 0.1" type="button" class="gallery__thumb" :aria-label="`Bild vergrößern: ${img.alt}`" aria-haspopup="dialog" @click="open(i, $event)">
       <NuxtImg :src="img.src" :width="img.width" :height="img.height" sizes="(max-width: 820px) 90vw, 520px" :alt="img.alt" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" />
     </button>
     <dialog ref="dialog" class="lightbox" aria-label="Bildansicht" @close="onClose" @click="(e) => e.target === dialog && close()">
       <button type="button" class="lightbox__close btn btn--light" @click="close">Schließen</button>
-      <NuxtImg v-if="images[current]" :src="images[current].src" :width="images[current].width" :height="images[current].height" sizes="90vw" :alt="images[current].alt" />
+      <NuxtImg v-if="images[current]" :src="images[current].src" :width="images[current].width" :height="images[current].height" :alt="images[current].alt" loading="lazy" />
     </dialog>
   </div>
 </template>

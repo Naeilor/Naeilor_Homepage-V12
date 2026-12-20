@@ -1,0 +1,75 @@
+import { expect, test, type Page } from '@playwright/test'
+
+async function scrollHero(page: Page, p: number) {
+  await page.evaluate((p) => {
+    const h = document.querySelector('.hero') as HTMLElement
+    window.scrollTo(0, (h.offsetHeight - innerHeight) * 0.9 * p)
+  }, p)
+  await expect.poll(async () => Number(await page.locator('.hero').getAttribute('data-progress')), { timeout: 8000 }).toBeCloseTo(p, 1)
+}
+
+test('Bildansicht zeigt das Bild in voller Auflösung, nicht 2×2 Pixel', async ({ page }) => {
+  await page.goto('kollektion/poncho-ocean.html')
+  await page.getByRole('button', { name: /Bild vergrößern/ }).first().click()
+  const img = page.locator('dialog img')
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => (i.complete ? i.naturalWidth : 0))).toBeGreaterThan(300)
+})
+
+test('Header ist lesbar, sobald der Hero sich löst', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('index.html')
+  await scrollHero(page, 1)
+  await page.evaluate(() => window.scrollBy(0, 400))
+  await expect(page.locator('.site-header:not(.site-header--ghost)')).toHaveClass(/is-solid/)
+})
+
+test('geöffnetes Mobilmenü liegt über der hellen Hero-Kopie', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('index.html')
+  await scrollHero(page, 1)
+  await page.locator('.site-header:not(.site-header--ghost) .menu-toggle').click()
+  const z = await page.evaluate(() => ({
+    header: Number(getComputedStyle(document.querySelector('.site-header:not(.site-header--ghost)')!).zIndex),
+    inv: Number(getComputedStyle(document.querySelector('.hero__inv')!).zIndex),
+  }))
+  expect(z.header).toBeGreaterThan(z.inv)
+})
+
+test('Hero wird bei niedrigem Hochformat (375×553) nicht festgehalten', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 553 })
+  await page.goto('index.html')
+  await expect(page.locator('.hero')).toHaveClass(/hero--static/)
+  expect(await page.locator('.hero__stage').evaluate((e) => getComputedStyle(e).position)).not.toBe('sticky')
+})
+
+test('Hero bleibt bei normalem Hochformat (390×844) festgehalten', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('index.html')
+  await expect(page.locator('.hero')).not.toHaveClass(/hero--static/)
+  expect(await page.locator('.hero__stage').evaluate((e) => getComputedStyle(e).position)).toBe('sticky')
+})
+
+test('Formular verrät ohne JavaScript keine Eingaben in der Adresse', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false })
+  const page = await ctx.newPage()
+  await page.goto('fragen.html')
+  await expect(page.locator('form.contact')).toBeHidden()
+  await expect(page.getByRole('link', { name: 'kontakt@naeilor.de' }).first()).toBeVisible()
+  await ctx.close()
+})
+
+test('Buttons füllen sich beim Hover ohne unlesbaren Text', async ({ page }) => {
+  await page.goto('index.html')
+  const ghost = page.locator('.closing .btn--ghost')
+  await ghost.scrollIntoViewIfNeeded()
+  await ghost.hover()
+  await page.waitForTimeout(900)
+  const c = await ghost.evaluate((el) => {
+    const s = getComputedStyle(el)
+    const f = getComputedStyle(el, '::before')
+    return { color: s.color, fill: f.backgroundColor, transform: f.transform }
+  })
+  expect(c.color).not.toBe(c.fill)
+  const ty = Number(c.transform.replace('matrix(', '').replace(')', '').split(',')[5])
+  expect(ty).toBe(0)
+})

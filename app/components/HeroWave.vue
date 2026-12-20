@@ -2,11 +2,11 @@
 defineProps<{ title: string; text: string; cta: string }>()
 const section = ref<HTMLElement | null>(null)
 const stage = ref<HTMLElement | null>(null)
-const { area, line, clip, progress } = useHeroWave(section, stage)
+const { area, line, clip, progress, isStatic } = useHeroWave(section, stage)
 </script>
 
 <template>
-  <section ref="section" class="hero" :data-progress="progress.toFixed(2)">
+  <section ref="section" :class="['hero', { 'hero--static': isStatic }]" :data-progress="progress.toFixed(2)">
     <div ref="stage" class="hero__stage">
       <svg class="hero__water" aria-hidden="true" focusable="false">
         <path :d="area" fill="#14263c" />

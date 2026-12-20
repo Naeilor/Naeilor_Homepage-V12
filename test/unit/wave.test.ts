@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { damp, heroProgress, smoothstep, waveGeometry } from '../../app/lib/wave'
+import { damp, heroFits, heroProgress, smoothstep, waveGeometry } from '../../app/lib/wave'
 
 const W = 1440
 const H = 900
@@ -75,5 +75,16 @@ describe('waveGeometry', () => {
     const l = waveYs(g.line, false)
     expect(l).toHaveLength(a.length)
     l.forEach((y, i) => expect(a[i]! - y).toBeCloseTo(22, 0))
+  })
+})
+
+describe('heroFits', () => {
+  it('passt bei zwei Spalten, wenn die höhere Spalte plus Abstände ins Fenster passt', () => {
+    expect(heroFits({ columns: 2, childHeights: [400, 560], gap: 48, paddingY: 136, viewportHeight: 800 })).toBe(true)
+    expect(heroFits({ columns: 2, childHeights: [400, 700], gap: 48, paddingY: 136, viewportHeight: 800 })).toBe(false)
+  })
+  it('addiert bei einer Spalte alle Höhen und die Lücken', () => {
+    expect(heroFits({ columns: 1, childHeights: [300, 262], gap: 16, paddingY: 136, viewportHeight: 553 })).toBe(false)
+    expect(heroFits({ columns: 1, childHeights: [300, 262], gap: 16, paddingY: 136, viewportHeight: 844 })).toBe(true)
   })
 })

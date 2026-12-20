@@ -13,7 +13,7 @@ test('Filter "Ponchos" zeigt fünf Produkte und sagt die Anzahl an', async ({ pa
   await btn.click()
   await expect(btn).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('[data-product]:visible')).toHaveCount(5)
-  await expect(page.getByRole('status')).toHaveText('5 Produkte')
+  await expect(page.locator('main').getByRole('status')).toHaveText('5 Produkte')
 })
 
 test('Produktseite zeigt Angabe folgt statt erfundener Daten und keinen Preis', async ({ page }) => {

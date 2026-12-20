@@ -26,8 +26,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run generate:preview
-      - name: Browser-Tests (nur bei manuellem Start)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Browser-Tests (Unterpfad, Barrierefreiheit, Tastatur)
         run: |
           npx playwright install --with-deps chromium
           npm run test:e2e

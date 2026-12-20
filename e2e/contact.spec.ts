@@ -23,8 +23,8 @@ test.describe('Kontaktformular', () => {
     await page.getByLabel(/E-Mail/).fill('mia@example.com')
     await page.getByLabel(/Nachricht/).fill('Hallo, ich habe eine Frage.')
     await page.getByRole('button', { name: 'Nachricht senden' }).click()
-    await expect(page.getByRole('status')).toContainText('Dein Mailprogramm sollte sich öffnen')
-    await expect(page.getByRole('status')).toContainText('kontakt@naeilor.de')
+    await expect(page.locator('main').getByRole('status')).toContainText('Dein Mailprogramm sollte sich öffnen')
+    await expect(page.locator('main').getByRole('status')).toContainText('kontakt@naeilor.de')
   })
 
   test('Spamfeld ist für Tastatur und Screenreader unsichtbar', async ({ page }) => {

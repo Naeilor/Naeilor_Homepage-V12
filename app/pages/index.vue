@@ -15,21 +15,21 @@ const { data: featured } = await useAsyncData('highlights', () => queryCollectio
     <SiteHeader overlay />
     <main id="main" tabindex="-1">
       <HeroWave :title="hero.title" :text="hero.text" :cta="hero.cta" />
-      <section class="section section--navy">
+      <section class="section section--white">
         <div class="container split">
           <div>
             <h2 v-reveal>{{ brand.title }}</h2>
             <p v-reveal="0.1">{{ brand.text }}</p>
-            <NuxtLink v-reveal="0.2" class="btn btn--light" to="/marke">{{ brand.link }}</NuxtLink>
+            <NuxtLink v-reveal="0.2" class="btn" to="/marke">{{ brand.link }}</NuxtLink>
           </div>
-          <NuxtImg class="split__img" :src="brand.image" width="768" height="768" sizes="(max-width: 820px) 90vw, 520px" :alt="brand.imageAlt" loading="lazy" />
+          <NuxtImg v-reveal="0.15" class="split__img" :src="brand.image" width="768" height="768" sizes="(max-width: 820px) 90vw, 520px" :alt="brand.imageAlt" loading="lazy" />
         </div>
       </section>
       <section class="section container highlights">
         <h2 v-reveal>{{ highlights.title }}</h2>
         <p v-reveal="0.1">{{ highlights.text }}</p>
         <div class="product-grid product-grid--three">
-          <ProductCard v-for="p in featured" :key="p.path" :title="p.title" :path="p.path" :summary="p.summary" :category="p.category" :image="p.images[0]!" />
+          <ProductCard v-for="(p, i) in featured" :key="p.path" :delay="i * 0.1" :title="p.title" :path="p.path" :summary="p.summary" :category="p.category" :image="p.images[0]!" />
         </div>
         <NuxtLink class="btn" to="/kollektion">{{ highlights.link }}</NuxtLink>
       </section>

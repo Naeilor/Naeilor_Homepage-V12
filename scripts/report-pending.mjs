@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { findPending } from '../app/lib/pending.ts'
+import { findLegalPlaceholders } from '../app/lib/content-check.ts'
 
 const products = readdirSync('content/produkte')
   .filter((f) => f.endsWith('.md'))
@@ -11,6 +12,13 @@ const products = readdirSync('content/produkte')
 const faq = parse(readFileSync('content/fragen.yml', 'utf8')).items ?? []
 
 const pending = findPending(products, faq)
+const legal = readdirSync('content/seiten')
+  .filter((f) => f.endsWith('.md'))
+  .flatMap((f) => findLegalPlaceholders(f, readFileSync(`content/seiten/${f}`, 'utf8')))
+if (legal.length) {
+  console.log('\nPlatzhalter in Rechtstexten (stehen so auf der Seite, bitte von NAEILOR klären):')
+  for (const l of legal) console.log('  ' + l)
+}
 if (!pending.length) process.exit(0)
 
 const groups = new Map()

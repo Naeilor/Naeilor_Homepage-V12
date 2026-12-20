@@ -23,10 +23,10 @@
 
 /* Aktiver Zustand: Bühne bleibt stehen, Welle steigt, helle Kopie wird an der Wasserlinie sichtbar. */
 @media (prefers-reduced-motion: no-preference) and (min-height: 521px) {
-  html.js .hero { height: 290vh; }
-  html.js .hero__stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
-  html.js .hero__inv { display: flex; position: sticky; top: 0; height: 100svh; margin-top: -100svh; z-index: 20; pointer-events: none; color: #fff; overflow: hidden; }
-  html.js .hero__inv .btn { background: #fff; color: var(--navy); }
-  html.js .hero__inv .site-header--ghost { background: transparent; }
+  html.js .hero:not(.hero--static) { height: 290vh; }
+  html.js .hero:not(.hero--static) .hero__stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
+  html.js .hero:not(.hero--static) .hero__inv { display: flex; position: sticky; top: 0; height: 100svh; margin-top: -100svh; z-index: 20; pointer-events: none; color: #fff; overflow: hidden; }
+  html.js .hero:not(.hero--static) .hero__inv .btn { background: #fff; color: var(--navy); }
+  html.js .hero:not(.hero--static) .hero__inv .site-header--ghost { background: transparent; }
 }
-.hero__title { hyphens: auto; overflow-wrap: break-word; }
+.hero__title { hyphens: auto; hyphenate-limit-chars: 11 5 4; overflow-wrap: break-word; }

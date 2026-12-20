@@ -49,5 +49,6 @@ test('Bildansicht offen hat keine Axe-Verstöße', async ({ page }) => {
 test('Formular mit Fehlern hat keine Axe-Verstöße', async ({ page }) => {
   await page.goto('fragen.html', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Nachricht senden' }).click()
+  await page.waitForTimeout(900) // Einblend-Animation (0,6 s) abwarten, sonst misst axe halbtransparente Schrift
   await audit(page)
 })

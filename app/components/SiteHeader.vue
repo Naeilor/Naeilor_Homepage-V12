@@ -37,7 +37,7 @@ function onKeydown(e: KeyboardEvent) {
 </script>
 
 <template>
-  <header :class="['site-header', { 'site-header--overlay': props.overlay, 'is-solid': solid }]" @keydown="onKeydown">
+  <header :class="['site-header', { 'site-header--overlay': props.overlay, 'is-solid': solid, 'site-header--menu': open }]" @keydown="onKeydown">
     <div class="container site-header__inner">
       <NuxtLink class="site-header__logo" to="/">
         <NuxtImg src="/images/brand/naeilor-logo_transparent.png" width="130" height="46" alt="NAEILOR, zur Startseite" />

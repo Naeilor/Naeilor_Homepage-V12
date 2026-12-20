@@ -1,4 +1,4 @@
-import { damp, heroProgress, waveGeometry } from '~/lib/wave'
+import { damp, heroFits, heroProgress, waveGeometry } from '~/lib/wave'
 
 /** Muss mit der Medienabfrage in hero.css übereinstimmen. */
 export const HERO_MOTION_QUERY = '(prefers-reduced-motion: no-preference) and (min-height: 521px)'
@@ -9,6 +9,7 @@ export function useHeroWave(sectionEl: Ref<HTMLElement | null>, stageEl: Ref<HTM
   const clip = ref('none')
   const progress = ref(0)
   const active = ref(false)
+  const isStatic = ref(false)
   const solid = useState<boolean>('headerSolid', () => true)
 
   let current = 0
@@ -36,12 +37,26 @@ export function useHeroWave(sectionEl: Ref<HTMLElement | null>, stageEl: Ref<HTM
     line.value = g.line
     clip.value = `path('${g.area}')`
     progress.value = current
-    solid.value = rect.bottom <= 90
+    solid.value = rect.bottom <= stage.clientHeight + 1
     if (current !== target) schedule()
   }
 
+  function contentFits() {
+    const grid = stageEl.value?.querySelector<HTMLElement>('.hero__grid')
+    if (!grid) return true
+    const cs = getComputedStyle(grid)
+    return heroFits({
+      columns: cs.gridTemplateColumns.split(' ').length,
+      childHeights: Array.from(grid.children).map((c) => (c as HTMLElement).offsetHeight),
+      gap: parseFloat(cs.rowGap) || 0,
+      paddingY: (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0),
+      viewportHeight: window.innerHeight,
+    })
+  }
+
   function refresh() {
-    active.value = !!mq?.matches
+    active.value = !!mq?.matches && contentFits()
+    isStatic.value = !active.value
     if (!active.value) {
       area.value = ''
       line.value = ''
@@ -68,5 +83,5 @@ export function useHeroWave(sectionEl: Ref<HTMLElement | null>, stageEl: Ref<HTM
     solid.value = true
   })
 
-  return { area, line, clip, progress, active }
+  return { area, line, clip, progress, active, isStatic }
 }

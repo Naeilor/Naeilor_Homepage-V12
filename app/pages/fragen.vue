@@ -15,7 +15,7 @@ useSchemaOrg([
 <template>
   <div v-if="page">
     <section class="section container narrow">
-      <h1>{{ page.title }}</h1>
+      <h1 class="h1--compact">{{ page.title.replace(/ & /g, '\u00a0&\u00a0') }}</h1>
       <p class="lead">{{ page.intro }}</p>
       <div class="faq">
         <details v-for="item in page.items" :key="item.q">

@@ -45,6 +45,8 @@ async function onSubmit() {
 </script>
 
 <template>
+  <div>
+  <p class="contact__nojs">Ohne JavaScript geht das Formular nicht. Schreib uns einfach an <a :href="`mailto:${site.contactEmail}`">{{ site.contactEmail }}</a>.</p>
   <form class="contact" novalidate @submit.prevent="onSubmit">
     <p v-if="errors.email || errors.message" class="contact__summary" role="alert">Bitte prüfe deine Eingaben.</p>
 
@@ -69,8 +71,9 @@ async function onSubmit() {
       <label>Bitte leer lassen <input v-model="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
     </div>
 
-    <button class="btn" type="submit" :disabled="sending">Nachricht senden</button>
+    <button class="btn btn--light" type="submit" :disabled="sending">Nachricht senden</button>
     <p class="contact__note">Mit dem Absenden stimmst du der Verarbeitung deiner Angaben zur Beantwortung zu. Mehr dazu in der <NuxtLink to="/datenschutz">Datenschutzerklärung</NuxtLink>.</p>
     <p class="contact__status" role="status">{{ status }}</p>
   </form>
+  </div>
 </template>

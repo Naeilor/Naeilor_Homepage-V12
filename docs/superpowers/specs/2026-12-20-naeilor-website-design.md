@@ -47,7 +47,7 @@ Werte des freigegebenen Entwurfs („sehr gut, nur etwas sanfter“, die sanfter
 - Scrollstrecke: Abschnitt 290 vh hoch, Welle fertig bei 90 % der Strecke.
 - Dämpfung: je Bild `ist += (soll − ist) × 0,07`.
 - Verlauf: Smoothstep. Grundlinie von `0,95 H` bis `−0,13 H`.
-- Form: zwei überlagerte Sinus (Wellenlängen bezogen auf 1200 Einheiten Breite: Teiler 190 und 83), Amplitude `0,02 H` und 40 % davon, Phasenlauf `2,2 × Fortschritt`.
+- Form: zwei überlagerte Sinus (Wellenlängen bezogen auf 1200 Einheiten Breite: Teiler 190 und 83), Amplitude `0,032 H` und 40 % davon, Phasenlauf `4,4 × Fortschritt` (nach Rückmeldung kräftiger als zuerst; Steiggeschwindigkeit unverändert).
 - Feine Sandlinie (3 px) 22 px über der Wasserlinie.
 
 Technik: eine zweite, helle Kopie von Navigation und Hero-Inhalt, mit `clip-path` auf die Wellenform beschnitten.

@@ -18,16 +18,17 @@ export function buildMailto(to: string, input: ContactInput): { href: string; tr
   const sender = [input.name?.trim(), input.email.trim()].filter(Boolean).join(', ')
   const make = (message: string) =>
     `mailto:${to}?subject=${encodeURIComponent('Nachricht über die Website')}&body=${encodeURIComponent(`${message}\n\n--\n${sender}`)}`
-  let message = input.message.trim()
+  let chars = Array.from(input.message.trim())
   let truncated = false
-  if (message.length > MAX_MESSAGE) {
-    message = message.slice(0, MAX_MESSAGE)
+  if (chars.length > MAX_MESSAGE) {
+    chars = chars.slice(0, MAX_MESSAGE)
     truncated = true
   }
-  while (make(message).length > MAX_HREF && message.length > 0) {
-    message = message.slice(0, Math.max(0, message.length - 50))
+  while (chars.length > 0 && make(chars.join('')).length > MAX_HREF) {
+    chars = chars.slice(0, Math.max(0, chars.length - 50))
     truncated = true
   }
+  const message = chars.join('')
   return { href: make(message), truncated }
 }
 
