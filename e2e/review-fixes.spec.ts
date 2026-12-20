@@ -111,3 +111,22 @@ for (const [w, h] of [[1280, 800], [390, 844], [844, 390]] as const) {
     await expect(page.locator('dialog')).toBeHidden()
   })
 }
+
+test('Mobilmenü deckt die ganze Seite ab, sperrt das Scrollen und der Burger wird zum X', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('kollektion.html')
+  const toggle = page.locator('.site-header:not(.site-header--ghost) .menu-toggle')
+  await expect(toggle).toHaveAccessibleName('Menü')
+  await toggle.click()
+  const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
+  await expect(nav).toBeVisible()
+  await page.waitForTimeout(600)
+  const box = await nav.boundingBox()
+  expect([box!.x, box!.y, box!.width, box!.height]).toEqual([0, 0, 390, 844])
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden')
+  const rot = await toggle.locator('.menu-toggle__bar').first().evaluate((e) => getComputedStyle(e).transform)
+  expect(rot).not.toBe('none')
+  await toggle.click()
+  await expect(nav).toBeHidden()
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden')
+})

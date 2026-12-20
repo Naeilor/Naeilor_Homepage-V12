@@ -16,6 +16,10 @@ const links = [
 function focusables() {
   return Array.from(nav.value?.querySelectorAll<HTMLElement>('a[href], button') ?? [])
 }
+watch(open, (v) => {
+  if (import.meta.client) document.documentElement.classList.toggle('menu-open', v)
+})
+onBeforeUnmount(() => { if (import.meta.client) document.documentElement.classList.remove('menu-open') })
 async function toggleMenu() {
   open.value = !open.value
   if (open.value) { await nextTick(); focusables()[0]?.focus() }
@@ -42,8 +46,10 @@ function onKeydown(e: KeyboardEvent) {
       <NuxtLink class="site-header__logo" to="/">
         <NuxtImg src="/images/brand/naeilor-logo_transparent.png" width="130" height="46" alt="NAEILOR, zur Startseite" />
       </NuxtLink>
-      <button ref="toggle" type="button" class="menu-toggle" :aria-expanded="open" aria-controls="hauptnavigation" @click="toggleMenu">
-        Menü
+      <button ref="toggle" type="button" class="menu-toggle" :aria-expanded="open" aria-controls="hauptnavigation" aria-label="Menü" @click="toggleMenu">
+        <span class="menu-toggle__bar" aria-hidden="true" />
+        <span class="menu-toggle__bar" aria-hidden="true" />
+        <span class="menu-toggle__bar" aria-hidden="true" />
       </button>
       <nav id="hauptnavigation" ref="nav" :class="['site-nav', { 'is-open': open }]" aria-label="Hauptnavigation">
         <ul>

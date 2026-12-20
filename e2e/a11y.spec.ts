@@ -37,6 +37,7 @@ test('Mobilmenü offen hat keine Axe-Verstöße', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto('marke.html', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Menü' }).click()
+  await page.waitForTimeout(900) // Einblend-Animation der Menüpunkte abwarten
   await audit(page)
 })
 
