@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const props = defineProps<{ error: { statusCode: number; message?: string } }>()
 const notFound = computed(() => props.error.statusCode === 404)
-useHead({ title: notFound.value ? 'Seite nicht gefunden | NAEILOR' : 'Fehler | NAEILOR', meta: [{ name: 'robots', content: 'noindex' }] })
+useHead({ title: notFound.value ? 'Seite nicht gefunden | NAEILOR' : 'Fehler | NAEILOR', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 </script>
 <template>
   <NuxtLayout>

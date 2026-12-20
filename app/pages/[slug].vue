@@ -3,6 +3,8 @@ const route = useRoute()
 const slug = String(route.params.slug).replace(/\.html$/, '')
 const { data: page } = await useAsyncData(`seite-${slug}`, () => queryCollection('seiten').path(`/${slug}`).first())
 if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Seite nicht gefunden', fatal: true })
+usePageSeo({ title: page.value.title, description: page.value.description, path: `/${slug}` })
+useSchemaOrg([defineBreadcrumb({ itemListElement: [{ name: 'Start', item: '/' }, { name: page.value.title }] })])
 </script>
 
 <template>

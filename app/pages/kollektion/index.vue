@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const { data: page } = await useAsyncData('kollektion', () => queryCollection('kollektion').first())
 const { data: products } = await useAsyncData('produkte', () => queryCollection('produkte').order('order', 'ASC').all())
+if (page.value) usePageSeo({ title: page.value.title, description: page.value.seoDescription, path: '/kollektion' })
+useSchemaOrg([defineBreadcrumb({ itemListElement: [{ name: 'Start', item: '/' }, { name: 'Kollektion' }] })])
 const category = ref('all')
 const options = [
   { value: 'all', label: 'Alle' },

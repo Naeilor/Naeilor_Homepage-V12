@@ -2,6 +2,23 @@
 const route = useRoute()
 const { data: p } = await useAsyncData(`produkt-${route.path}`, () => queryCollection('produkte').path(route.path.replace(/\.html$/, '')).first())
 if (!p.value) throw createError({ statusCode: 404, statusMessage: 'Produkt nicht gefunden', fatal: true })
+const abs = useAbsoluteUrl()
+usePageSeo({
+  title: p.value.title,
+  description: p.value.summary,
+  path: p.value.path,
+  image: p.value.images[0]!.src,
+})
+useSchemaOrg([
+  defineProduct({
+    name: p.value.title,
+    description: p.value.summary,
+    image: p.value.images.map((i) => abs(i.src)),
+    brand: { '@type': 'Brand', name: 'NAEILOR' },
+    color: p.value.colors.join(', '),
+  }),
+  defineBreadcrumb({ itemListElement: [{ name: 'Start', item: '/' }, { name: 'Kollektion', item: '/kollektion' }, { name: p.value.title }] }),
+])
 </script>
 
 <template>

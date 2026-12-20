@@ -13,7 +13,9 @@
     "test:e2e": "playwright test",
     "preview:static": "node scripts/serve-preview.mjs",
     "pregenerate": "node scripts/check-content.mjs",
-    "pregenerate:preview": "node scripts/check-content.mjs"
+    "pregenerate:preview": "node scripts/check-content.mjs",
+    "build:seo": "OUTPUT_DIR=.output-seo NUXT_PUBLIC_INDEXABLE=true NUXT_APP_BASE_URL=/ nuxt generate",
+    "test:seo": "npm run build:seo && npm run generate:preview && vitest run -c vitest.seo.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "5.3.1",

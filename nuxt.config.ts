@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   modules: ['@nuxt/content', '@nuxt/image', '@nuxtjs/sitemap', '@nuxtjs/robots', 'nuxt-schema-org'],
-  site: { url: process.env.NUXT_PUBLIC_SITE_URL ?? 'https://mkroke.github.io', name: 'NAEILOR', defaultLocale: 'de' },
+  site: { url: process.env.NUXT_PUBLIC_SITE_URL ?? 'https://mkroke.github.io', name: 'NAEILOR', defaultLocale: 'de', indexable: process.env.NUXT_PUBLIC_INDEXABLE === 'true' },
   css: ['~/assets/css/tokens.css', '~/assets/css/base.css', '~/assets/css/motion.css', '~/assets/css/hero.css'],
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL ?? '/',
@@ -13,18 +13,19 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      indexable: false,
       siteUrl: 'https://mkroke.github.io',
       testPages: false,
     },
   },
   robots: { robotsTxt: (process.env.NUXT_APP_BASE_URL ?? '/') === '/' },
+  sitemap: { exclude: ['/shop', '/404'] },
   image: { format: ['webp', 'jpeg'] },
   nitro: {
+    ...(process.env.OUTPUT_DIR ? { output: { dir: process.env.OUTPUT_DIR, publicDir: process.env.OUTPUT_DIR + '/public', serverDir: process.env.OUTPUT_DIR + '/server' } } : {}),
     prerender: {
       autoSubfolderIndex: false,
       crawlLinks: true,
-      routes: ['/', '/shop', '/404.html'],
+      routes: ['/', '/shop', '/404.html', '/llms.txt'],
     },
   },
 })

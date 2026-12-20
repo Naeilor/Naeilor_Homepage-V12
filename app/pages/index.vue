@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { data: start } = await useAsyncData('start', () => queryCollection('start').first())
 if (!start.value) throw createError({ statusCode: 500, statusMessage: 'start.yml fehlt' })
+usePageSeo({ title: 'NAEILOR | Surfwear für freie Köpfe', fullTitle: true, description: start.value.seoDescription, path: '/' })
 const hero = start.value.hero
 const brand = start.value.brand
 const closing = start.value.closing

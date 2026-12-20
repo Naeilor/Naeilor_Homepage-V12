@@ -1,11 +1,12 @@
 <script setup lang="ts">
 const base = useRuntimeConfig().app.baseURL
+useSeoMeta({ robots: 'noindex, nofollow' })
 useHead({
   title: 'Weiter zur Kollektion | NAEILOR',
   meta: [
-    { name: 'robots', content: 'noindex' },
     { 'http-equiv': 'refresh', content: `0;url=${base}kollektion` },
   ],
+  link: [{ rel: 'canonical', href: useAbsoluteUrl()('/kollektion') }],
 })
 onMounted(() => navigateTo('/kollektion', { replace: true }))
 </script>

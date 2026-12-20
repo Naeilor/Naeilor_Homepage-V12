@@ -1,6 +1,15 @@
 <script setup lang="ts">
 const { data: page } = await useAsyncData('fragen', () => queryCollection('fragen').first())
 if (!page.value) throw createError({ statusCode: 500, statusMessage: 'content/fragen.yml fehlt' })
+usePageSeo({ title: page.value.title, description: page.value.description, path: '/fragen' })
+const answered = page.value.items.filter((i) => i.a)
+useSchemaOrg([
+  defineWebPage({
+    '@type': ['WebPage', 'FAQPage'],
+    mainEntity: answered.map((i) => ({ '@type': 'Question', 'name': i.q, 'acceptedAnswer': { '@type': 'Answer', 'text': i.a } })),
+  }),
+  defineBreadcrumb({ itemListElement: [{ name: 'Start', item: '/' }, { name: 'Fragen & Kontakt' }] }),
+])
 </script>
 
 <template>

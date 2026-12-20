@@ -35,6 +35,7 @@ export default defineContentConfig({
       source: 'kollektion.yml',
       schema: z.object({
         title: z.string(),
+        seoDescription: z.string(),
         intro: z.string(),
         lookbookTitle: z.string(),
         lookbook: z.array(z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() })),
@@ -60,6 +61,7 @@ export default defineContentConfig({
       type: 'data',
       source: 'start.yml',
       schema: z.object({
+        seoDescription: z.string(),
         hero: z.object({ title: z.string(), text: z.string(), cta: z.string() }),
         brand: z.object({ title: z.string(), text: z.string(), link: z.string(), image: z.string(), imageAlt: z.string() }),
         closing: z.object({ title: z.string(), text: z.string() }),
