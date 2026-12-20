@@ -1,0 +1,9 @@
+node_modules
+.nuxt
+.output
+.data
+dist
+.preview
+.superpowers
+playwright-report
+test-results
