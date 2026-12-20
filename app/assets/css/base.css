@@ -136,3 +136,4 @@ html:not(.js) .contact__nojs { display: block; }
 
 .filter__btn { --btn-fill: var(--navy); position: relative; isolation: isolate; overflow: hidden; transition: color .35s ease; }
 .filter__btn:not([aria-pressed='true']):hover, .filter__btn:not([aria-pressed='true']):focus-visible { color: var(--white); }
+.site-header--overlay.is-solid { z-index: 30; } /* über der hellen Hero-Kopie (z 20), die noch aus dem Bild scrollt */

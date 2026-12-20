@@ -84,3 +84,16 @@ test('Filter-Buttons füllen sich beim Hover mit lesbarer Schrift', async ({ pag
   expect(c.fill).not.toBe(c.color)
   expect(c.t).toBe('matrix(1, 0, 0, 1, 0, 0)')
 })
+
+test('solider Header liegt über der hellen Hero-Kopie, solange diese noch wegscrollt', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('index.html')
+  await scrollHero(page, 1)
+  await page.evaluate(() => window.scrollBy(0, 300))
+  await expect(page.locator('.site-header:not(.site-header--ghost)')).toHaveClass(/is-solid/)
+  const z = await page.evaluate(() => ({
+    header: Number(getComputedStyle(document.querySelector('.site-header:not(.site-header--ghost)')!).zIndex),
+    inv: Number(getComputedStyle(document.querySelector('.hero__inv')!).zIndex),
+  }))
+  expect(z.header).toBeGreaterThan(z.inv)
+})
